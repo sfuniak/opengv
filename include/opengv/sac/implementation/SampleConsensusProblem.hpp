@@ -56,6 +56,7 @@ template<typename M>
 bool opengv::sac::SampleConsensusProblem<M>::isSampleGood(
     const std::vector<int> & sample) const
 {
+  (void)sample;
   // Default implementation
   return true;
 }

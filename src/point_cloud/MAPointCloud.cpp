@@ -83,5 +83,6 @@ size_t
 opengv::point_cloud::MAPointCloud::
     getNumberCorrespondences() const
 {
+  (void)_numberPoints1;
   return _numberPoints2;
 }

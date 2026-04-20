@@ -54,6 +54,8 @@ opengv::absolute_pose::modules::Epnp::Epnp(void)
   this->vc = 0.0;
   this->fu = 1.0;
   this->fv = 1.0;
+
+  (void)cws_determinant;
 }
 
 opengv::absolute_pose::modules::Epnp::~Epnp()
