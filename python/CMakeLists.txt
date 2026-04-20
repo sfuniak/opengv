@@ -1,22 +1,20 @@
 
-add_subdirectory(pybind11)
-
-include_directories(${PYTHON_INCLUDE_DIRS})
-
+find_package(Python3 COMPONENTS Interpreter Development.Module REQUIRED)
+find_package(pybind11 CONFIG REQUIRED)
 
 pybind11_add_module(pyopengv pyopengv.cpp)
-target_link_libraries(pyopengv PRIVATE opengv)
+target_link_libraries(pyopengv PRIVATE opengv::opengv Python3::Module)
 
+if(DEFINED Python3_SITEARCH)
+  set(PYTHON_INSTALL_DIR "${Python3_SITEARCH}")
+elseif(DEFINED Python3_SITELIB)
+  set(PYTHON_INSTALL_DIR "${Python3_SITELIB}")
+else()
+  message(FATAL_ERROR "Could not determine the Python site-packages install directory")
+endif()
 
-# Find where to install python libs.
-execute_process(COMMAND
-    ${PYTHON_EXECUTABLE} -c "import distutils.sysconfig; print('/'.join(distutils.sysconfig.get_python_lib().split('/')[-3:]))"
-    OUTPUT_VARIABLE PYTHON_SITE_PACKAGES OUTPUT_STRIP_TRAILING_WHITESPACE)
-
-set(PYTHON_INSTALL_DIR
-    "${CMAKE_INSTALL_PREFIX}/${PYTHON_SITE_PACKAGES}"
-    CACHE PATH "Path where to install pyopengv")
-
-install(TARGETS pyopengv DESTINATION "${PYTHON_INSTALL_DIR}")
-
-message(python executable ${PYTHON_EXECUTABLE})
+install(
+  TARGETS pyopengv
+  LIBRARY DESTINATION "${PYTHON_INSTALL_DIR}"
+  ARCHIVE DESTINATION "${PYTHON_INSTALL_DIR}"
+  RUNTIME DESTINATION "${PYTHON_INSTALL_DIR}")
